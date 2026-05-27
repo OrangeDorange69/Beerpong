@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Šnapspong - Losování Týmů</title>
+    <meta name="description" content="Aplikace pro losování týmů na Šnapspong.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+    
+    <main class="container">
+        <header>
+            <h1>🍺 Šnapspong 🏓</h1>
+            <p>Epické losování týmů</p>
+        </header>
+
+        <section class="controls glass-panel">
+            <div class="input-group">
+                <label for="team-size">Hráčů v týmu:</label>
+                <input type="number" id="team-size" value="2" min="1" max="13">
+            </div>
+            <button id="draw-btn" class="primary-btn">
+                <span class="btn-text">Vylosovat týmy!</span>
+                <span class="btn-glow"></span>
+            </button>
+        </section>
+
+        <div class="content-grid">
+            <section class="players-section glass-panel">
+                <h2>Hráči (<span id="player-count">0</span>)</h2>
+                <div class="add-player">
+                    <input type="text" id="new-player-input" placeholder="Nové jméno...">
+                    <button id="add-player-btn" class="icon-btn" title="Přidat hráče">+</button>
+                </div>
+                <ul id="players-list" class="players-list">
+                    <!-- Players will be rendered here -->
+                </ul>
+            </section>
+
+            <section class="results-section glass-panel">
+                <h2>Výsledek Losování</h2>
+                <div id="teams-container" class="teams-container">
+                    <div class="placeholder-text">Zatím nebylo losováno...</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
