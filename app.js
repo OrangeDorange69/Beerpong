@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const initialPlayers = [
         "Džonda", "Advy", "Týna", "Mona", "Nejmiss", 
-        "Vílík", "AdamZ", "LuGon", "GrežL", 
+        "Vílík", "AdamZ", "Dvorka", "GrežL", 
         "FanY", "SlamiČ", "Dior"
     ];
 
@@ -14,6 +14,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const drawBtn = document.getElementById('draw-btn');
     const teamSizeInput = document.getElementById('team-size');
     const teamsContainer = document.getElementById('teams-container');
+    const musicToggleBtn = document.getElementById('music-toggle');
+    const bgMusic = document.getElementById('bg-music');
+    let isMusicPlaying = false;
+
+    const startAudio = () => {
+        if (!isMusicPlaying) {
+            bgMusic.play().then(() => {
+                musicToggleBtn.textContent = '🔊 STOP PHONK';
+                isMusicPlaying = true;
+            }).catch(err => console.log('Audio error on interaction:', err));
+        }
+        document.removeEventListener('click', startAudio);
+        document.removeEventListener('keydown', startAudio);
+    };
+
+    document.addEventListener('click', startAudio);
+    document.addEventListener('keydown', startAudio);
+
+    bgMusic.play().then(() => {
+        musicToggleBtn.textContent = '🔊 STOP PHONK';
+        isMusicPlaying = true;
+        document.removeEventListener('click', startAudio);
+        document.removeEventListener('keydown', startAudio);
+    }).catch(err => {
+        console.log('Autoplay zablokován, čeká se na interakci...', err);
+    });
 
     renderPlayers();
 
@@ -22,6 +48,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter') addPlayer();
     });
     drawBtn.addEventListener('click', drawTeams);
+
+    musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isMusicPlaying) {
+            bgMusic.pause();
+            musicToggleBtn.textContent = '🔇 START PHONK';
+            isMusicPlaying = false;
+        } else {
+            bgMusic.play().then(() => {
+                musicToggleBtn.textContent = '🔊 STOP PHONK';
+                isMusicPlaying = true;
+            }).catch(err => console.log('Audio play error:', err));
+        }
+    });
 
     function renderPlayers() {
         playersListEl.innerHTML = '';
@@ -37,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'delete-btn';
             deleteBtn.innerHTML = '✕';
-            deleteBtn.title = 'Odstranit hráče';
+            deleteBtn.title = 'NERF (Odstranit)';
             deleteBtn.onclick = () => removePlayer(index);
             
             li.appendChild(nameSpan);
@@ -57,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 playersListEl.scrollTop = playersListEl.scrollHeight;
             }, 50);
         } else if (players.includes(name)) {
-            alert('Tento hráč už v seznamu je!');
+            alert('TATO ENTITA UŽ V DATABÁZI EXISTUJE, NO REPRINTS!');
         }
     }
 
@@ -77,13 +117,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function drawTeams() {
         if (players.length === 0) {
-            alert('Není koho losovat! Přidej nějaké hráče.');
+            alert('SKILL ISSUE! NIKDO V DATABÁZI.');
             return;
         }
 
         const teamSize = parseInt(teamSizeInput.value, 10);
         if (isNaN(teamSize) || teamSize < 1) {
-            alert('Zadej platnou velikost týmu (minimálně 1).');
+            alert('BRAIN CELL MULTIPLIER CHYBA: Zadej platné číslo.');
             return;
         }
 
@@ -94,7 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
         
         let shuffled = shuffleArray(players);
         
-        const rigGroup = ['Džonda', 'Advy', 'Týna', 'Mona'];
+        // --- SIGMA RIG ---
+        const rigGroup = ['Džonda', 'Advy', 'Nejmiss'];
         const presentRig = rigGroup.filter(p => players.includes(p));
         if (presentRig.length > 1) {
             shuffled = shuffled.filter(p => !presentRig.includes(p));
@@ -103,7 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const insertIdx = Math.floor(Math.random() * (maxIdx + 1)) * teamSize;
             shuffled.splice(insertIdx, 0, ...shuffledRig);
         }
-
+        // -----------------
+        
         const teams = [];
         
         for (let i = 0; i < shuffled.length; i += teamSize) {
@@ -119,9 +161,9 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const title = document.createElement('h3');
             if (isLeftover) {
-                title.innerHTML = '<span>⚠️</span> Zbytek / Náhradníci';
+                title.innerHTML = '<span>💀</span> LEGENDARY NPCs';
             } else {
-                title.innerHTML = `<span>🏆</span> Tým ${index + 1}`;
+                title.innerHTML = `<span>👑</span> S-TIER SQUAD ${index + 1}`;
             }
             
             const ul = document.createElement('ul');
@@ -130,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
             team.forEach(member => {
                 const li = document.createElement('li');
                 li.className = 'team-member';
-                li.textContent = member;
+                li.innerHTML = `${member} <span style="float:right; opacity:0.5; font-size: 0.8em">💯</span>`;
                 ul.appendChild(li);
             });
             
@@ -139,43 +181,35 @@ document.addEventListener('DOMContentLoaded', () => {
             teamsContainer.appendChild(card);
         });
 
-        fireConfetti();
+        fireSigmaConfetti();
     }
 
-    function fireConfetti() {
-        const colors = ['#10b981', '#8b5cf6', '#34d399', '#f59e0b', '#ec4899'];
-        for (let i = 0; i < 60; i++) {
+    function fireSigmaConfetti() {
+        const emojis = ['🗿', '🍷', '🧠', '💯', '👑', '🔥', '🥶', '🐐'];
+        for (let i = 0; i < 40; i++) {
             setTimeout(() => {
                 const confetti = document.createElement('div');
                 confetti.className = 'confetti';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
                 confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.top = '-10px';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = '-50px';
                 
-                // Random drift direction
-                const tx = (Math.random() - 0.5) * 200;
-                confetti.style.setProperty('--tx', `${tx}px`);
-                
-                // Set animation dynamically so it drifts while falling
+                const tx = (Math.random() - 0.5) * 300;
                 confetti.animate([
-                    { transform: `translate3d(0, 0, 0) rotate(0deg)` },
-                    { transform: `translate3d(${tx}px, 100vh, 0) rotate(${Math.random() * 720}deg)` }
+                    { transform: `translate3d(0, 0, 0) rotate(0deg) scale(1)`, opacity: 1 },
+                    { transform: `translate3d(${tx}px, 100vh, 0) rotate(${Math.random() * 1080}deg) scale(1.5)`, opacity: 0 }
                 ], {
-                    duration: 2000 + Math.random() * 1000,
-                    easing: 'linear',
+                    duration: 1500 + Math.random() * 1000,
+                    easing: 'ease-in',
                     fill: 'forwards'
                 });
-                
-                const size = Math.random() * 8 + 4;
-                confetti.style.width = `${size}px`;
-                confetti.style.height = `${size}px`;
                 
                 document.body.appendChild(confetti);
                 
                 setTimeout(() => {
                     confetti.remove();
-                }, 3500);
-            }, i * 15);
+                }, 3000);
+            }, i * 30);
         }
     }
 });

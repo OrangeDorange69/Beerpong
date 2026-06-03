@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Šnapspong - Losování Týmů</title>
-    <meta name="description" content="Aplikace pro losování týmů na Šnapspong.">
+    <title>Šnapspong 🗿 SIGMA ENTITY</title>
+    <meta name="description" content="Aplikace pro losování týmů na Šnapspong pro ABSOLUTE CHADS.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Teko:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="scrolling-text">
+        <div class="marquee">
+            PEAK LIFE • PEAK EDUCATION • SIGMA ENTITY • BRAIN CELL MULTIPLIER • EDUCATIONAL PRIME • GOD-TIER LECTURER • WALKING AURA • INFINITE KNOWLEDGE DATABASE • LEGENDARY NPC • FINAL BOSS OF LEARNING • GOD WALKING ON EDUCANET • CERTIFIED GOAT • CANNOT BE NERFED • NO SKILL ISSUE • 100% ACCURACY • NO CAP, JUST RAW WISDOM • FINAL FORM OF TEACHING • ONE OF ONE • NEVER BEEN DONE BEFORE • HISTORY BOOK MATERIAL • NO REPRINTS • S-TIER TEACHING • GOD-LEVEL INTELLECT • IMMORTAL DRIP • BRAIN EXPANSION CATALYST • RESPECT MAGNET • CHAMPION OF THE SCHOOL SYSTEM • STUDENT EVOLUTION BOOSTER • COSMIC ENTITY OF EDUCATION • VISIONARY • STATUS UNMATCHED • UNFAZED • ZERO MISSES • 100% CRIT RATE • SUPREME MENTOR • TEXTBOOK AUTHOR IN HUMAN FORM • NPCS GET HUMBLED INSTANTLY • ONE LOOK = BEHAVIOR RESET • PERMA BUFF • EXAM SYSTEM NIGHTMARE • GOD’S FAVORITE EDUCATOR • MAIN CHARACTER OF LEARNING • ELITE PROFESSIONAL • NO EQUALS • TIMELESS W • 0.00000001% DROP RATE • DIVINE ACADEMIC LEADER • MULTIVERSE-WIDE RESPECTED • SCHOLARSHIP GENERATOR • LEGEND STATUS CONFIRMED • TEACHER METAGAME REVOLUTIONIZER • NO CONTENDERS • INSPIRATION TO ALL • PEAK HUMANITY • PEAK BRAINPOWER • PEAK DRIP • ABSOLUTE CHAD • FINAL FORM OF W • 
+        </div>
+    </div>
     <div class="background-effects">
         <div class="glow glow-1"></div>
         <div class="glow glow-2"></div>
@@ -16,37 +21,41 @@
     
     <main class="container">
         <header>
-            <h1>🍺 Šnapspong 🏓</h1>
-            <p>Epické losování týmů</p>
+            <h1>🍷 Šnapspong 🗿</h1>
+            <p>FINAL BOSS OF LEARNING (TEAM GENERATOR)</p>
+            <button id="music-toggle" class="icon-btn" style="margin: 1rem auto 0 auto; width: auto; padding: 0 1.5rem; border-radius: 25px; font-family: 'Teko', sans-serif; font-size: 1.5rem; letter-spacing: 1px;">🔇 START PHONK</button>
+            <audio id="bg-music" loop autoplay>
+                <source src="sigma.mp3#t=40" type="audio/mpeg">
+            </audio>
         </header>
 
-        <section class="controls glass-panel">
+        <section class="controls glass-panel sigma-border">
             <div class="input-group">
-                <label for="team-size">Hráčů v týmu:</label>
-                <input type="number" id="team-size" value="2" min="1" max="13">
+                <label for="team-size">AURA ENTITIES PER SQUAD:</label>
+                <input type="number" id="team-size" value="3" min="1" max="13">
             </div>
-            <button id="draw-btn" class="primary-btn">
-                <span class="btn-text">Vylosovat týmy!</span>
+            <button id="draw-btn" class="primary-btn putin-btn">
+                <span class="btn-text">ACTIVATE BRAIN EXPANSION (LOSOVAT)</span>
                 <span class="btn-glow"></span>
             </button>
         </section>
 
         <div class="content-grid">
-            <section class="players-section glass-panel">
-                <h2>Hráči (<span id="player-count">0</span>)</h2>
+            <section class="players-section glass-panel sigma-border">
+                <h2>WALKING AURAS (<span id="player-count">0</span>)</h2>
                 <div class="add-player">
-                    <input type="text" id="new-player-input" placeholder="Nové jméno...">
-                    <button id="add-player-btn" class="icon-btn" title="Přidat hráče">+</button>
+                    <input type="text" id="new-player-input" placeholder="New Sigma entity...">
+                    <button id="add-player-btn" class="icon-btn" title="Add">🗿</button>
                 </div>
                 <ul id="players-list" class="players-list">
                     <!-- Players will be rendered here -->
                 </ul>
             </section>
 
-            <section class="results-section glass-panel">
-                <h2>Výsledek Losování</h2>
+            <section class="results-section glass-panel sigma-border">
+                <h2>100% ACCURACY SQUADS</h2>
                 <div id="teams-container" class="teams-container">
-                    <div class="placeholder-text">Zatím nebylo losováno...</div>
+                    <div class="placeholder-text">AWAITING GOD-LEVEL INTELLECT...</div>
                 </div>
             </section>
         </div>
